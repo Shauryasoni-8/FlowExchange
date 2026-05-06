@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "ConversionHistory": {
+      "title": "Conversion History",
+      "description": "Log of currency conversions performed by users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fromCurrency": { "type": "string" },
+        "toCurrency": { "type": "string" },
+        "amount": { "type": "number" },
+        "result": { "type": "number" },
+        "rate": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fromCurrency", "toCurrency", "amount", "result", "rate", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/conversions/{conversionId}": {
+      "schema": "ConversionHistory",
+      "description": "Collection of conversion history records"
+    }
+  }
+}
